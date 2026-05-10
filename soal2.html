@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+    <title>Abraham - NRP 2473023</title>
+<head>
+    <meta charset="UTF-8">
+    <title>Praktikum 9 - Soal 2</title>
+    
+    <script src="jquery-4.0.0.min.js"></script>
+    
+    <style>
+        .container {
+            border: 1px solid #ccc;
+            padding: 15px;
+            width: 350px;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            font-family: "Times New Roman", Times, serif;
+            font-size: 16px;
+        }
+        
+        .input-group {
+            margin-bottom: 10px;
+        }
+
+        #namaInput {
+            width: 180px;
+            padding: 2px;
+        }
+
+        button {
+            padding: 2px 8px;
+            margin-left: 5px;
+        }
+
+        #nameList div {
+            margin-bottom: 5px;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function() {
+            
+            $("#btnAdd").click(function() {
+                var inputVal = $("#namaInput").val();
+                
+                if(inputVal.trim() !== "") {
+                    $("<div>" + inputVal + "</div>").appendTo("#nameList");
+                    
+                    $("#namaInput").val("");
+                }
+            });
+
+            $("#btnSearch").click(function() {
+                var searchStr = $("#namaInput").val();
+                
+                $("#nameList div").css("text-decoration", "none");
+                
+                if(searchStr.trim() !== "") {
+                    $("#nameList div:contains('" + searchStr + "')").css("text-decoration", "underline");
+                }
+            });
+            
+        });
+    </script>
+</head>
+<body>
+
+    <div class="container">
+        <div class="input-group">
+            <input type="text" id="namaInput">
+            <button id="btnAdd">Add</button>
+            <button id="btnSearch">Search</button>
+        </div>
+        
+        <div id="nameList">
+            <div>John Resig</div>
+            <div>George Martin</div>
+            <div>Malcom John Sinclair</div>
+            <div>J. Ohn</div>
+        </div>
+    </div>
+
+</body>
+</html>
